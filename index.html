@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHHSA Batch PPTX Converter</title>
+    
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.6.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/css/pptxjs.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/css/nv.d3.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/js/filereader.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/js/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/js/nv.d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/js/pptxjs.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/meshesha/PPTXjs@1.21.1/js/divs2slides.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="main-layout fade-in">
+        <div class="container">
+            <header class="app-header">
+                <h1><i class="fas fa-images"></i> PPT to Image</h1>
+                <p class="subtitle">여러 PPT 파일 동시 처리</p>
+            </header>
+
+            <div class="upload-section">
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-input" accept=".pptx" multiple hidden>
+                    <div class="upload-content">
+                        <div class="icon-circle">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>파일을 드래그하거나 클릭하세요</h3>
+                        <p class="hint">.pptx 파일 지원 (MAX 5 files)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="status-area" class="status-area hidden">
+                <div class="status-header">
+                    <h2>변환 대기열</h2>
+                    <button id="clear-list-btn" class="btn-text">
+                        <i class="fas fa-trash-alt"></i> 목록 초기화
+                    </button>
+                </div>
+                <ul id="file-list" class="file-list">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="pptx-render-stage" style="position: absolute; left: -9999px; top: 0;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
